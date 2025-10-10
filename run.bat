@@ -12,9 +12,6 @@ if %errorlevel% equ 0 (
     echo.
 )
 
-echo Checking and installing dependencies...
-pip install -r requirements.txt
-
 echo.
 echo Starting IP Camera Manager...
 python main.py
