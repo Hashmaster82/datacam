@@ -1,4 +1,6 @@
 @echo off
+setlocal
+cd /d "%~dp0" || exit /b 1
 echo Checking for repository updates...
 git fetch origin
 
@@ -14,4 +16,13 @@ if %errorlevel% equ 0 (
 
 echo.
 echo Starting IP Camera Manager...
-python main.py
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" main.py
+) else (
+    python main.py
+)
+if errorlevel 1 (
+    echo Startup failed. If dependencies are missing, run install_requirements.bat.
+    pause
+    exit /b 1
+)
