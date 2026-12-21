@@ -1,3 +1,6 @@
+@echo off
+setlocal
+cd /d "%~dp0" || exit /b 1
 @if not exist ".venv" mkdir ".venv"
 type nul > ".venv\setup.pending" || goto failed
 if not exist "requirements.txt" (

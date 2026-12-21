@@ -43,3 +43,15 @@ temp_*.jpg
 *.bak
 *.backup
 *_backup_*.json
+events.jsonl
+layouts.json
+
+# Локальные файлы и экспорт
+.env
+.env.*
+*.pkl
+*.xlsx
+*.pdf
+/*.jpg
+.cache/
+/*.png

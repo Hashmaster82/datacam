@@ -2,4 +2,4 @@ pillow==10.2.0
 fpdf2==2.7.7
 openpyxl==3.1.2
 numpy>=1.21,<2
-opencv-python>=4.5
+opencv-python>=4.8,<4.12
