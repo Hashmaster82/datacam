@@ -1,24 +1,22 @@
-@echo off
-setlocal
-cd /d "%~dp0" || exit /b 1
-echo Проверка наличия файла requirements.txt...
-if not exist requirements.txt (
-    echo Файл requirements.txt не найден!
-    echo Запустите requirements.bat для его создания
-    pause
-    exit /b 1
+@if not exist ".venv" mkdir ".venv"
+type nul > ".venv\setup.pending" || goto failed
+if not exist "requirements.txt" (
+    echo Missing requirements.txt
+    goto failed
 )
-
-echo Установка необходимых библиотек из requirements.txt...
-if not exist .venv\Scripts\python.exe python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-
-if %errorlevel% equ 0 (
-    echo.
-    echo Все библиотеки установлены успешно!
-) else (
-    echo.
-    echo Произошла ошибка при установке библиотек!
+if not exist ".venv\Scripts\python.exe" (
+    echo Creating virtual environment...
+    python -m venv .venv
+    if errorlevel 1 goto failed
 )
+".venv\Scripts\python.exe" -m pip install -r requirements.txt
+if errorlevel 1 goto failed
+del ".venv\setup.pending"
+echo Dependencies installed successfully.
+if /i not "%~1"=="--auto" pause
+exit /b 0
 
-pause
+:failed
+echo Could not prepare the virtual environment.
+if /i not "%~1"=="--auto" pause
+exit /b 1
